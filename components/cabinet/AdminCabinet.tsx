@@ -194,10 +194,10 @@ export function AdminCabinet() {
               <CardTitle className="text-white">Статус системы</CardTitle>
             </div>
             <div className="space-y-3">
-              <Line text="API gateway"   pct={99.98} />
-              <Line text="OneID"          pct={99.95} />
-              <Line text="Soliq API"      pct={99.84} />
-              <Line text="Давактив sync" pct={97.12} />
+              <StatusLine text="API gateway"   pct={99.98} />
+              <StatusLine text="OneID"          pct={99.95} />
+              <StatusLine text="Soliq API"      pct={99.84} />
+              <StatusLine text="Давактив sync" pct={97.12} />
             </div>
             <div className="mt-5 pt-4 border-t border-white/10 text-xs text-white/60 flex items-center gap-1.5">
               <DatabaseZap className="h-3.5 w-3.5 text-gold-light" /> Обновлено минуту назад
@@ -209,7 +209,7 @@ export function AdminCabinet() {
   );
 }
 
-function Line({ text, pct }: { text: string; pct: number }) {
+function StatusLine({ text, pct }: { text: string; pct: number }) {
   const color = pct >= 99.9 ? '#4CAF50' : pct >= 99 ? '#B08D4C' : '#E57373';
   return (
     <div>
